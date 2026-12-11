@@ -1,0 +1,620 @@
+# Confirmed package names by registry; add additional published packages here.
+packages:
+  - repository: timkpaine/tributary-rs
+    crates:
+      - tributary
+  - repository: 1kbgz/turtles
+    crates:
+      - turtles
+  - repository: 1kbgz/af1
+    pypi:
+      - af1
+  - repository: 1kbgz/benched
+    pypi:
+      - benched
+    conda:
+      - conda-forge/benched
+  - repository: 1kbgz/bigbrother
+    pypi:
+      - bigbrother
+  - repository: 1kbgz/ccflow-celery
+    pypi:
+      - ccflow-celery
+    conda:
+      - conda-forge/ccflow-celery
+  - repository: 1kbgz/ccflow-db
+    pypi:
+      - ccflow-db
+  - repository: 1kbgz/ccflow-email
+    pypi:
+      - ccflow-email
+    conda:
+      - conda-forge/ccflow-email
+  - repository: 1kbgz/ccflow-etl
+    pypi:
+      - ccflow-etl
+    conda:
+      - conda-forge/ccflow-etl
+  - repository: 1kbgz/ccflow-fsspec
+    pypi:
+      - ccflow-fsspec
+  - repository: 1kbgz/ccflow-http
+    pypi:
+      - ccflow-http
+  - repository: 1kbgz/ccflow-s3
+    pypi:
+      - ccflow-s3
+    conda:
+      - conda-forge/ccflow-s3
+  - repository: 1kbgz/chatom
+    pypi:
+      - chatom
+    conda:
+      - conda-forge/chatom
+  - repository: 1kbgz/dateme
+    pypi:
+      - dateme
+    crates:
+      - dateme
+    conda:
+      - conda-forge/dateme
+  - repository: 1kbgz/dock-layout
+    npm:
+      - dock-layout
+  - repository: 1kbgz/fsspec-browser
+    pypi:
+      - fsspec-browser
+    conda:
+      - conda-forge/fsspec-browser
+  - repository: 1kbgz/fsspec-data
+    pypi:
+      - fsspec-data
+    crates:
+      - fsspec_data
+    conda:
+      - conda-forge/fsspec-data
+  - repository: 1kbgz/fsspec-db
+    pypi:
+      - fsspec-db
+    crates:
+      - fsspec_db
+    conda:
+      - conda-forge/fsspec-db
+  - repository: 1kbgz/fsspec-fuse
+    pypi:
+      - fsspec-fuse
+    crates:
+      - fsspec_fuse
+  - repository: 1kbgz/fsspec-kafka
+    pypi:
+      - fsspec-kafka
+    crates:
+      - fsspec_kafka
+    conda:
+      - conda-forge/fsspec-kafka
+  - repository: 1kbgz/fsspec-polars
+    pypi:
+      - fsspec-polars
+  - repository: 1kbgz/fsspec-pydantic
+    pypi:
+      - fsspec-pydantic
+    conda:
+      - conda-forge/fsspec-pydantic
+  - repository: 1kbgz/fsspec-python
+    pypi:
+      - fsspec-python
+    conda:
+      - conda-forge/fsspec-python
+  - repository: 1kbgz/fsspec-redis
+    pypi:
+      - fsspec-redis
+    crates:
+      - fsspec_redis
+  - repository: 1kbgz/fsspec-rs
+    pypi:
+      - fsspec-rs
+    crates:
+      - fsspec_capi
+      - fsspec_rs
+      - fsspec_rs_bridge
+      - fsspec_sys
+    conda:
+      - conda-forge/fsspec-rs
+  - repository: 1kbgz/fsspec-union
+    pypi:
+      - fsspec-union
+    conda:
+      - conda-forge/fsspec-union
+  - repository: 1kbgz/jupyter-templates
+    npm:
+      - jupyter-templates
+      - jupyterlab_autoversion
+  - repository: 1kbgz/langley
+    pypi:
+      - langley
+  - repository: 1kbgz/laxate
+    pypi:
+      - laxate
+  - repository: 1kbgz/nbplay
+    pypi:
+      - nbplay
+    conda:
+      - conda-forge/nbplay
+  - repository: 1kbgz/omegaconf-1password
+    pypi:
+      - omegaconf-1password
+    conda:
+      - conda-forge/omegaconf-1password
+  - repository: 1kbgz/organizeit2
+    pypi:
+      - organizeit2
+  - repository: 1kbgz/pkn
+    pypi:
+      - pkn
+  - repository: 1kbgz/spaday
+    pypi:
+      - spaday
+    crates:
+      - spaday
+    npm:
+      - '@1kbgz/spaday'
+    conda:
+      - conda-forge/spaday
+  - repository: 1kbgz/spaday-blueprint
+    pypi:
+      - spaday-blueprint
+    conda:
+      - conda-forge/spaday-blueprint
+  - repository: 1kbgz/spaday-calcite
+    pypi:
+      - spaday-calcite
+    conda:
+      - conda-forge/spaday-calcite
+  - repository: 1kbgz/spaday-codemirror
+    pypi:
+      - spaday-codemirror
+    conda:
+      - conda-forge/spaday-codemirror
+  - repository: 1kbgz/spaday-collab
+    pypi:
+      - spaday-collab
+  - repository: 1kbgz/spaday-dagre
+    pypi:
+      - spaday-dagre
+    conda:
+      - conda-forge/spaday-dagre
+  - repository: 1kbgz/spaday-diffs
+    pypi:
+      - spaday-diffs
+    conda:
+      - conda-forge/spaday-diffs
+  - repository: 1kbgz/spaday-fluent
+    pypi:
+      - spaday-fluent
+    conda:
+      - conda-forge/spaday-fluent
+  - repository: 1kbgz/spaday-lightweight-charts
+    pypi:
+      - spaday-lightweight-charts
+    conda:
+      - conda-forge/spaday-lightweight-charts
+  - repository: 1kbgz/spaday-lion
+    pypi:
+      - spaday-lion
+    conda:
+      - conda-forge/spaday-lion
+  - repository: 1kbgz/spaday-perspective
+    pypi:
+      - spaday-perspective
+    conda:
+      - conda-forge/spaday-perspective
+  - repository: 1kbgz/spaday-regular-layout
+    pypi:
+      - spaday-regular-layout
+    conda:
+      - conda-forge/spaday-regular-layout
+  - repository: 1kbgz/spaday-regular-table
+    pypi:
+      - spaday-regular-table
+    conda:
+      - conda-forge/spaday-regular-table
+  - repository: 1kbgz/spaday-shoelace
+    pypi:
+      - spaday-shoelace
+    conda:
+      - conda-forge/spaday-shoelace
+  - repository: 1kbgz/spaday-spectrum
+    pypi:
+      - spaday-spectrum
+    conda:
+      - conda-forge/spaday-spectrum
+  - repository: 1kbgz/spaday-studio
+    pypi:
+      - spaday-studio
+    conda:
+      - conda-forge/spaday-studio
+  - repository: 1kbgz/spaday-trees
+    pypi:
+      - spaday-trees
+    conda:
+      - conda-forge/spaday-trees
+  - repository: 1kbgz/spaday-ui5
+    pypi:
+      - spaday-ui5
+    conda:
+      - conda-forge/spaday-ui5
+  - repository: 1kbgz/spaday-vaadin
+    pypi:
+      - spaday-vaadin
+    conda:
+      - conda-forge/spaday-vaadin
+  - repository: 1kbgz/spaday-vega
+    pypi:
+      - spaday-vega
+    conda:
+      - conda-forge/spaday-vega
+  - repository: 1kbgz/spaday-webawesome
+    pypi:
+      - spaday-webawesome
+    conda:
+      - conda-forge/spaday-webawesome
+  - repository: 1kbgz/superstore
+    pypi:
+      - superstore
+  - repository: 1kbgz/transports
+    pypi:
+      - transports
+    crates:
+      - transports
+    npm:
+      - '@1kbgz/transports'
+      - '@transports/base'
+    conda:
+      - conda-forge/transports
+  - repository: airflow-laminar/airflow-balancer
+    pypi:
+      - airflow-balancer
+    conda:
+      - conda-forge/airflow-balancer
+  - repository: airflow-laminar/airflow-common
+    pypi:
+      - airflow-common
+    conda:
+      - conda-forge/airflow-common
+  - repository: airflow-laminar/airflow-config
+    pypi:
+      - airflow-config
+    conda:
+      - conda-forge/airflow-config
+  - repository: airflow-laminar/airflow-cron
+    pypi:
+      - airflow-cron
+    conda:
+      - conda-forge/airflow-cron
+  - repository: airflow-laminar/airflow-crontab
+    pypi:
+      - airflow-crontab
+    conda:
+      - conda-forge/airflow-crontab
+  - repository: airflow-laminar/airflow-ha
+    pypi:
+      - airflow-ha
+    conda:
+      - conda-forge/airflow-ha
+  - repository: airflow-laminar/airflow-laminar
+    pypi:
+      - airflow-laminar
+    conda:
+      - conda-forge/airflow-laminar
+  - repository: airflow-laminar/airflow-nomad
+    pypi:
+      - airflow-nomad
+    conda:
+      - conda-forge/airflow-nomad
+  - repository: airflow-laminar/airflow-priority
+    pypi:
+      - airflow-priority
+    conda:
+      - conda-forge/airflow-priority
+  - repository: airflow-laminar/airflow-pydantic
+    pypi:
+      - airflow-pydantic
+    conda:
+      - conda-forge/airflow-pydantic
+  - repository: airflow-laminar/airflow-supervisor
+    pypi:
+      - airflow-supervisor
+    conda:
+      - conda-forge/airflow-supervisor
+  - repository: airflow-laminar/airflow-systemd
+    pypi:
+      - airflow-systemd
+    conda:
+      - conda-forge/airflow-systemd
+  - repository: airflow-laminar/cron-pydantic
+    pypi:
+      - cron-pydantic
+    conda:
+      - conda-forge/cron-pydantic
+  - repository: airflow-laminar/nomad-pydantic
+    pypi:
+      - nomad-pydantic
+    conda:
+      - conda-forge/nomad-pydantic
+  - repository: airflow-laminar/supervisor-pydantic
+    pypi:
+      - supervisor-pydantic
+    conda:
+      - conda-forge/supervisor-pydantic
+  - repository: airflow-laminar/systemd-pydantic
+    pypi:
+      - systemd-pydantic
+    conda:
+      - conda-forge/systemd-pydantic
+  - repository: airflow-laminar/systemd-timers-pydantic
+    pypi:
+      - systemd-timers-pydantic
+  - repository: dau-dev/artlink
+    pypi:
+      - artlink
+    conda:
+      - conda-forge/artlink
+  - repository: dau-dev/dau-build
+    pypi:
+      - dau-build
+    conda:
+      - conda-forge/dau-build
+  - repository: dau-dev/dau-core
+    pypi:
+      - dau-core
+    conda:
+      - conda-forge/dau-core
+  - repository: dau-dev/dau-driver
+    pypi:
+      - dau-driver
+    conda:
+      - conda-forge/dau-driver
+  - repository: dau-dev/dau-scheduler
+    pypi:
+      - dau-scheduler
+    conda:
+      - conda-forge/dau-scheduler
+  - repository: dau-dev/dau-sim
+    pypi:
+      - dau-sim
+    conda:
+      - conda-forge/dau-sim
+  - repository: dau-dev/dau-utils
+    pypi:
+      - dau-utils
+    conda:
+      - conda-forge/dau-utils
+  - repository: finos/ipyregulartable
+    pypi:
+      - ipyregulartable
+    npm:
+      - ipyregulartable
+    conda:
+      - conda-forge/ipyregulartable
+  - repository: finos/jupyterlab_templates
+    pypi:
+      - jupyterlab-templates
+    npm:
+      - jupyterlab_templates
+    conda:
+      - conda-forge/jupyterlab-templates
+  - repository: jpmorganchase/jupyter-fs
+    pypi:
+      - jupyter-fs
+    npm:
+      - jupyter-fs
+    conda:
+      - conda-forge/jupyter-fs
+  - repository: jpmorganchase/nbcelltests
+    pypi:
+      - nbcelltests
+    npm:
+      - nbcelltests
+    conda:
+      - conda-forge/nbcelltests
+  - repository: nbprint/nbprint
+    pypi:
+      - nbprint
+    npm:
+      - nbprint
+    conda:
+      - conda-forge/nbprint
+  - repository: nbprint/pandoc-wheel
+    pypi:
+      - pandoc-wheel
+  - repository: perspective-dev/perspective
+    pypi:
+      - perspective-python
+    npm:
+      - '@finos/perspective'
+      - '@finos/perspective-viewer'
+      - '@finos/perspective-viewer-d3fc'
+      - '@finos/perspective-viewer-datagrid'
+      - '@finos/perspective-workspace'
+      - '@perspective-dev/cli'
+      - '@perspective-dev/client'
+      - '@perspective-dev/jupyterlab'
+      - '@perspective-dev/react'
+      - '@perspective-dev/server'
+      - '@perspective-dev/viewer'
+      - '@perspective-dev/viewer-charts'
+      - '@perspective-dev/viewer-d3fc'
+      - '@perspective-dev/viewer-datagrid'
+      - '@perspective-dev/viewer-summary'
+      - '@perspective-dev/workspace'
+    conda:
+      - conda-forge/perspective
+    crates:
+      - perspective
+      - perspective-client
+      - perspective-js
+      - perspective-migrate
+      - perspective-python
+      - perspective-server
+      - perspective-viewer
+  - repository: point72/ccflow
+    pypi:
+      - ccflow
+    conda:
+      - conda-forge/ccflow
+  - repository: point72/csp
+    pypi:
+      - csp
+    conda:
+      - conda-forge/csp
+  - repository: point72/csp-adapter-slack
+    pypi:
+      - csp-adapter-slack
+    conda:
+      - conda-forge/csp-adapter-slack
+  - repository: point72/csp-adapter-symphony
+    pypi:
+      - csp-adapter-symphony
+    conda:
+      - conda-forge/csp-adapter-symphony
+  - repository: point72/csp-bot
+    pypi:
+      - csp-bot
+    conda:
+      - conda-forge/csp-bot
+  - repository: point72/csp-gateway
+    pypi:
+      - csp-gateway
+    npm:
+      - '@point72/csp-gateway'
+    conda:
+      - conda-forge/csp-gateway
+  - repository: point72/gamma-lake
+    pypi:
+      - gamma-lake
+    conda:
+      - conda-forge/gamma-lake
+  - repository: point72/nepenthe
+    pypi:
+      - nepenthe
+    conda:
+      - conda-forge/nepenthe
+  - repository: point72/numba-cfunc-compiler
+    pypi:
+      - numba-cfunc-compiler
+    conda:
+      - conda-forge/numba-cfunc-compiler
+  - repository: point72/polars-io-tools
+    pypi:
+      - polars-io-tools
+    conda:
+      - conda-forge/polars-io-tools
+  - repository: point72/raydar
+    pypi:
+      - raydar
+    conda:
+      - conda-forge/raydar
+  - repository: python-project-templates/check-dist
+    pypi:
+      - check-dist
+    conda:
+      - conda-forge/check-dist
+  - repository: python-project-templates/hatch-build
+    pypi:
+      - hatch-build
+    conda:
+      - conda-forge/hatch-build
+  - repository: python-project-templates/hatch-cpp
+    pypi:
+      - hatch-cpp
+    conda:
+      - conda-forge/hatch-cpp
+  - repository: python-project-templates/hatch-go
+    pypi:
+      - hatch-go
+  - repository: python-project-templates/hatch-js
+    pypi:
+      - hatch-js
+    conda:
+      - conda-forge/hatch-js
+  - repository: python-project-templates/hatch-multi
+    pypi:
+      - hatch-multi
+    conda:
+      - conda-forge/hatch-multi
+  - repository: python-project-templates/hatch-native
+    pypi:
+      - hatch-native
+    conda:
+      - conda-forge/hatch-native
+  - repository: python-project-templates/hatch-rs
+    pypi:
+      - hatch-rs
+    conda:
+      - conda-forge/hatch-rs
+  - repository: python-project-templates/p2a
+    pypi:
+      - p2a
+    conda:
+      - conda-forge/p2a
+  - repository: python-project-templates/sphinx-fuma
+    pypi:
+      - sphinx-fuma
+    conda:
+      - conda-forge/sphinx-fuma
+  - repository: python-project-templates/sphinx-pele
+    pypi:
+      - sphinx-pele
+  - repository: python-project-templates/sphinx-searchlite
+    pypi:
+      - sphinx-searchlite
+    conda:
+      - conda-forge/sphinx-searchlite
+  - repository: python-project-templates/yardang
+    pypi:
+      - yardang
+    conda:
+      - conda-forge/yardang
+  - repository: timkpaine/auditjs-screener
+    npm:
+      - auditjs-screener
+  - repository: timkpaine/ipydagred3
+    pypi:
+      - ipydagred3
+    npm:
+      - ipydagred3
+    conda:
+      - conda-forge/ipydagred3
+  - repository: timkpaine/jupyterlab_miami_nights
+    pypi:
+      - jupyterlab-miami-nights
+    npm:
+      - '@timkpaine/jupyterlab_miami_nights'
+  - repository: timkpaine/jupyterlab-nbconvert-nocode
+    pypi:
+      - jupyterlab-nbconvert-nocode
+  - repository: timkpaine/jupyterlab-singleton-consumer
+    pypi:
+      - jupyterlab-singleton-consumer
+    npm:
+      - jupyterlab-singleton-consumer
+  - repository: timkpaine/jupyterlab-singleton-provider
+    pypi:
+      - jupyterlab-singleton-provider
+    npm:
+      - jupyterlab-singleton-provider
+  - repository: timkpaine/perspective-parquet
+    pypi:
+      - perspective-parquet
+    conda:
+      - conda-forge/perspective-parquet
+  - repository: timkpaine/tdameritrade
+    pypi:
+      - tdameritrade
+    conda:
+      - conda-forge/tdameritrade
+  - repository: timkpaine/tornado-proxy-handlers
+    pypi:
+      - tornado-proxy-handlers
+    conda:
+      - conda-forge/tornado-proxy-handlers

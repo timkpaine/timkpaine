@@ -1,0 +1,230 @@
+# Public source repositories in scope for package discovery, excluding obvious non-packages.
+# Owners with scope: all should be checked for new repositories in a later session.
+# An inventory entry is not evidence that a repository publishes a package.
+owners:
+  timkpaine:
+    scope: all
+    repositories:
+      - jupyterlab-singleton-provider
+      - jupyterlab-singleton-consumer
+      - ipydagred3
+      - jupyterlab-autoversion
+      - jupyterlab-commands
+      - jupyterlab_miami_nights
+      - jupyterlab-email
+      - jupyterlab-iframe
+      - perspective-parquet
+      - jupyterlab-nbconvert-nocode
+      - tdameritrade
+      - arrow-cpp-python-nocopy
+      - auditjs-screener
+      - ta-lib
+      - tornado-proxy-handlers
+      - lantern
+      - launchpad-fun
+      - pyo3-pyclass-share-dylib
+      - tributary-rs
+  1kbgz:
+    scope: all
+    repositories:
+      - spaday-evangelion
+      - fsspec-data
+      - fsspec-browser
+      - fsspec-kafka
+      - fsspec-db
+      - fsspec-polars
+      - chatom
+      - spaday
+      - crowdsource-datasets
+      - spaday-codemirror
+      - benched
+      - fsspec-fuse
+      - fsspec-redis
+      - spaday-perspective
+      - tributary.js
+      - fsspec-indexeddb
+      - fsspec-rs
+      - fsspec-opfs
+      - crowdsource
+      - superstore
+      - transports
+      - nbplay
+      - organizeit2
+      - dateme
+      - temporal-cache
+      - tadaima
+      - jupyter-templates
+      - langley
+      - linerack
+      - spaday-dagre
+      - spaday-diffs
+      - atomic-counter
+      - spaday-lion
+      - daggre
+      - bigbrother
+      - fsspec-pydantic
+      - greeks
+      - pkn
+      - turtles
+      - ccflow-s3
+      - spaday-vega
+      - systemd-pydantic
+      - ccflow-db
+      - ccflow-redis
+      - spaday-ui5
+      - spaday-fluent
+      - spaday-spectrum
+      - spaday-trees
+      - spaday-blueprint
+      - spaday-webawesome
+      - spaday-lightweight-charts
+      - spaday-vaadin
+      - systemd-timers-pydantic
+      - spaday-calcite
+      - spaday-regular-layout
+      - spaday-studio
+      - spaday-regular-table
+      - af1
+      - zarc
+      - spaday-collab
+      - omegaconf-1password
+      - ccflow-http
+      - spaday-shoelace
+      - ccflow-etl
+      - fsspec-union
+      - fsspec-python
+      - ccflow-email
+      - ccflow-fsspec
+      - webview-vscode
+      - laxate
+      - ccflow-celery
+      - dock-layout
+      - tributary
+      - flatten
+      - durga
+      - capnproto-pypi
+      - tributary-cpp
+      - tributary-rs
+      - mcmurdo
+      - flatc-pypi
+      - webcc-pypi
+      - shoelace-dockpanel
+      - jupyter-autoversion
+      - trakker-client
+  nbprint:
+    scope: all
+    repositories:
+      - nbprint
+      - lerna
+      - pandoc-wheel
+      - athenaea
+      - hydra-vscode
+  perspective-dev:
+    scope: all
+    repositories:
+      - perspective
+  point72:
+    scope: all
+    repositories:
+      - csp-gateway
+      - polars-io-tools
+      - gamma-lake
+      - nepenthe
+      - ccflow
+      - csp-bot
+      - numba-cfunc-compiler
+      - csp
+      - raydar
+      - csp-adapter-slack
+      - csp-adapter-symphony
+  jpmorganchase:
+    scope: selected
+    repositories:
+      - jupyter-fs
+      - nbcelltests
+  finos:
+    scope: selected
+    repositories:
+      - jupyterlab_templates
+      - ipyregulartable
+  dau-dev:
+    scope: all
+    repositories:
+      - dau-core
+      - verilator-python
+      - openfpgaloader-python
+      - dau-sim
+      - dau-build
+      - dau-driver
+      - verible-python
+      - systemc-python
+      - artlink
+      - dau-utils
+      - tools
+      - dau-scheduler
+      - uhdm-pypi
+  airflow-laminar:
+    scope: all
+    repositories:
+      - airflow-supervisor
+      - airflow-config
+      - airflow-balancer
+      - airflow-laminar
+      - airflow-priority
+      - airflow-common
+      - airflow-crontab
+      - systemd-pydantic
+      - nomad-pydantic
+      - airflow-nomad
+      - cron-pydantic
+      - airflow-ha
+      - airflow-pydantic
+      - airflow-cron
+      - airflow-systemd
+      - supervisor-pydantic
+      - systemd-timers-pydantic
+  python-project-templates:
+    scope: all
+    repositories:
+      - base
+      - python-template-rust
+      - python-template-rustjswasm
+      - python-template-cppjswasm
+      - javascript-template-site-webawesome
+      - javascript-template-site-sveltekit
+      - javascript-template-uitk-webawesome
+      - javascript-template-uitk-svelte
+      - javascript-template-site-react
+      - python-template-cpp
+      - python-template-cython
+      - python-template-js
+      - python-template-jupyter
+      - python-template
+      - sphinx-fuma
+      - hatch-multi
+      - check-dist
+      - sphinx-pele
+      - hatch-build
+      - hatch-cpp
+      - hatch-rs
+      - yardang
+      - hatch-native
+      - hatch-js
+      - p2a
+      - hatch-go
+      - sphinx-searchlite
+      - python-template-zig
+      - rust-js-wasm-template
+      - pyproject-cookiecutter
+  actions-ext:
+    scope: all
+    repositories:
+      - node
+      - copier-update
+      - python
+      - copier
+      - cpp
+      - automerge
+      - rust
+      - yardang
+      - general

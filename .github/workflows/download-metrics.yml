@@ -1,0 +1,62 @@
+name: Update package downloads
+
+on:
+  schedule:
+    - cron: '17 5 * * 0'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  actions: write
+
+concurrency:
+  group: package-downloads
+  cancel-in-progress: false
+
+jobs:
+  update:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+
+      - name: Check out private UI package
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          repository: timkpaine/ui
+          token: ${{ secrets.UI_REPO_TOKEN }}
+          path: _ui
+          persist-credentials: false
+
+      - name: Position UI package for local dependency
+        run: mv "$GITHUB_WORKSPACE/_ui" "$(dirname "$(dirname "$GITHUB_WORKSPACE")")/ui"
+
+      - name: Set up pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: node --test tests/download-metrics.test.mjs
+      - run: node scripts/download-metrics.mjs
+      - name: Publish updated data
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          git add static/downloads.csv
+          if git diff --cached --quiet; then
+            echo "Download data is unchanged"
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Update package download statistics" -m "Co-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+          git push
+          gh workflow run deploy.yml --ref main

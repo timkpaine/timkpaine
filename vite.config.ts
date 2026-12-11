@@ -62,6 +62,7 @@ const imageTools = (enhancedImages() as unknown as Plugin[]).filter(
 );
 
 export default defineConfig({
+  build: { target: 'esnext' },
   plugins: [
     svxImages(),
     tailwindcss(),

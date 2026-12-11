@@ -7,6 +7,12 @@
   let { children } = $props();
 
   const commands = buildCommands();
+  const links = [
+    { href: '/', label: 'index' },
+    { href: '/talks/', label: 'talks' },
+    { href: '/writing/', label: 'writing' },
+    { href: '/stats/', label: 'stats' }
+  ];
 </script>
 
 <svelte:head>
@@ -15,6 +21,26 @@
 
 <CommandPalette {commands} placeholder="Go to a page, post, or talk…" />
 
-<Nav currentPath={page.url.pathname} />
+<Nav {links} currentPath={page.url.pathname} />
 <main>{@render children()}</main>
 <Footer />
+
+<style>
+  @media (max-width: 560px) {
+    :global(nav[aria-label='Primary']) {
+      gap: 0.5rem;
+    }
+
+    :global(nav[aria-label='Primary'] > div) {
+      gap: 0.4rem;
+    }
+
+    :global(nav[aria-label='Primary'] > a span) {
+      display: none;
+    }
+
+    :global(nav[aria-label='Primary'] button) {
+      padding-inline: 0.3rem;
+    }
+  }
+</style>

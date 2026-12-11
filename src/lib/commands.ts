@@ -4,7 +4,7 @@ import { talks } from '#lib/data/site.ts';
 import { visiblePosts } from '#lib/posts.ts';
 
 /**
- * Everything the palette can reach: the three pages, every writing post, every
+ * Everything the palette can reach: the pages, every writing post, every
  * talk with whatever media it has, the off-site profiles, and the theme.
  *
  * Internal routes go through `goto` so navigation stays client-side. Talk
@@ -15,7 +15,8 @@ export function buildCommands(): Command[] {
   const commands: Command[] = [
     { id: 'page:index', label: 'index', group: 'pages', run: () => goto('/') },
     { id: 'page:talks', label: 'talks', group: 'pages', run: () => goto('/talks/') },
-    { id: 'page:writing', label: 'writing', group: 'pages', run: () => goto('/writing/') }
+    { id: 'page:writing', label: 'writing', group: 'pages', run: () => goto('/writing/') },
+    { id: 'page:stats', label: 'stats', group: 'pages', run: () => goto('/stats/') }
   ];
 
   for (const post of visiblePosts) {

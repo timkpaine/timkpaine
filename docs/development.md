@@ -37,6 +37,44 @@ pnpm preview
 - `static/talks/` contains legacy slide decks and demos. Its paths are intentionally preserved.
 - `static/static/`, `static/rsc/`, and `static/.well-known/` preserve existing public URLs.
 
+## Package downloads
+
+`data/package-repositories.yaml` records the public source repositories in scope. Owners marked
+`all` are in scope for future discovery; owners marked `selected` include only the listed
+repositories. Forks, private repositories, and obvious non-packages are excluded. Archived source
+repositories are included. A listed repository is not necessarily a published package.
+
+`data/packages.yaml` explicitly maps repositories to their published PyPI, npm, crates.io, and
+Anaconda.org package names. It supports multiple packages per repository, scoped npm names, and
+conda channel/name pairs. Add newly discovered packages manually; discovery is not automatic. The
+initial mappings were matched using registry source metadata and are not an exhaustive catalog.
+
+Run `pnpm downloads` to update `static/downloads.csv`, and `pnpm test:downloads` to test the
+collector. The weekly GitHub Action also updates the CSV and triggers the Pages deployment when it
+changes. It requires the existing `UI_REPO_TOKEN` and workflow permissions to push to `main` and
+dispatch the deploy workflow.
+
+The `/stats/` page opens with a Perspective Summary of distinct repository owners and repositories
+represented in the CSV, plus downloads over the latest 1, 7, and 30 days ending on its latest daily
+observation (UTC). These rolling totals exclude conda snapshots. Switch the plugin to Datagrid to
+explore the underlying history, or use the direct CSV download. The page follows the site's themes.
+
+Each CSV row contains `date`, `repository`, `registry`, `package`, `metric`, and `downloads`. Rows
+with `metric=daily` can be aggregated into daily, weekly, or monthly views in Perspective. PyPI
+excludes mirrors and supplies up to 180 days of history; npm is fetched for 90 days and crates.io
+provides its recent daily history. The current UTC day is excluded because it may be incomplete.
+Older observations are retained and overlapping dates are refreshed.
+
+Anaconda.org supplies a cumulative package download count, stored as `metric=total` on the date
+sampled. It is not a daily count: do not sum these snapshots across dates or combine them directly
+with daily rows. The collector does not infer daily conda downloads from weekly snapshots. Historical
+conda data, when needed, is available separately from
+[Anaconda's package download dataset](https://github.com/anaconda/anaconda-package-data), whose
+coverage and update schedule differ.
+
+All configured requests must succeed before the CSV is replaced. Removing a package mapping removes
+its historical rows on the next successful update.
+
 ## Writing posts
 
 Each post is a directory under `src/routes/writing/` holding a `+page.svx` file, with its images

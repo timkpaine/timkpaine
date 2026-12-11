@@ -5,7 +5,7 @@ import type { RequestHandler } from './$types';
 
 export const prerender = true;
 
-const pages = ['', 'talks/', 'writing/'];
+const pages = ['', 'talks/', 'writing/', 'stats/'];
 
 export const GET: RequestHandler = () => {
   const staticUrls = pages.map((page) => `<url><loc>${SITE_URL}/${page}</loc></url>`);

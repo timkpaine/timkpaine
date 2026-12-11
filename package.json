@@ -15,6 +15,8 @@
     "check": "svelte-kit sync && svelte-check --tsconfig ./tsconfig.json",
     "lint": "oxlint . && oxfmt --check .",
     "fix": "oxlint --fix . && oxfmt --write .",
+    "downloads": "node scripts/download-metrics.mjs",
+    "test:downloads": "node --test tests/download-metrics.test.mjs",
     "test": "pnpm test:e2e",
     "test:e2e": "playwright test",
     "test:e2e:update": "playwright test --update-snapshots"
@@ -42,9 +44,17 @@
     "svelte-check": "^4.7.6",
     "tailwindcss": "^4.3.3",
     "typescript": "^6.0.3",
-    "vite": "^8.3.1"
+    "vite": "^8.3.1",
+    "yaml": "^2.9.1"
   },
   "imports": {
     "#lib/*": "./src/lib/*"
+  },
+  "dependencies": {
+    "@perspective-dev/client": "5.12.0",
+    "@perspective-dev/server": "5.12.0",
+    "@perspective-dev/viewer": "5.12.0",
+    "@perspective-dev/viewer-datagrid": "5.12.0",
+    "@perspective-dev/viewer-summary": "5.12.0"
   }
 }
