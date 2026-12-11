@@ -1,16 +1,108 @@
 <script lang="ts">
   import { onMount } from 'svelte';
-  import type { HTMLPerspectiveViewerElement } from '@perspective-dev/viewer';
+  import type { HTMLPerspectiveViewerElement, ViewerConfigUpdate } from '@perspective-dev/viewer';
   import '@perspective-dev/viewer/dist/css/pro.css';
   import Seo from '#lib/components/Seo.svelte';
 
   let container: HTMLDivElement;
   let status = $state<'loading' | 'ready' | 'error'>('loading');
   let latestDate = $state('');
+  let selectedView = $state('summary');
+  let switching = $state(false);
+  let viewError = $state(false);
+  let viewer: HTMLPerspectiveViewerElement | undefined;
+  let viewChange = Promise.resolve();
+  let expressions: Record<string, string> = {};
+
+  function configFor(view: string): ViewerConfigUpdate {
+    const config: ViewerConfigUpdate = {
+      table: 'downloads',
+      expressions,
+      aggregates: {
+        Organizations: 'distinct count',
+        Repositories: 'distinct count',
+        'Daily downloads': 'sum',
+        'Weekly downloads': 'sum',
+        'Monthly downloads': 'sum'
+      },
+      columns_config: {
+        'Daily downloads': { number_format: { minimumFractionDigits: 0, maximumFractionDigits: 0 } },
+        'Weekly downloads': { number_format: { minimumFractionDigits: 0, maximumFractionDigits: 0 } },
+        'Monthly downloads': { number_format: { minimumFractionDigits: 0, maximumFractionDigits: 0 } }
+      },
+      filter: [],
+      filter_op: 'and',
+      group_by: [],
+      split_by: [],
+      split_rollup_mode: 'flat',
+      sort: []
+    };
+    const totals = ['Daily downloads', 'Weekly downloads', 'Monthly downloads'];
+    switch (view) {
+      case 'summary':
+        return {
+          ...config,
+          plugin: 'Summary',
+          group_rollup_mode: 'total',
+          columns: ['Organizations', 'Repositories', ...totals]
+        };
+      case 'packages':
+        return {
+          ...config,
+          plugin: 'Datagrid',
+          group_rollup_mode: 'rollup',
+          group_by: ['package', 'registry', 'repository'],
+          group_by_depth: 3,
+          filter: [['metric', '==', 'daily']],
+          columns: totals,
+          sort: [['Monthly downloads', 'desc']]
+        };
+      case 'organizations':
+        return {
+          ...config,
+          plugin: 'Datagrid',
+          group_rollup_mode: 'rollup',
+          group_by: ['Organizations', 'repository'],
+          group_by_depth: 2,
+          filter: [['metric', '==', 'daily']],
+          columns: totals,
+          sort: [['Monthly downloads', 'desc']]
+        };
+      case 'history':
+        return {
+          ...config,
+          plugin: 'Datagrid',
+          group_rollup_mode: 'rollup',
+          columns: ['date', 'downloads', 'metric', 'registry', 'package', 'repository'],
+          sort: [['date', 'desc']]
+        };
+      default:
+        throw new Error(`Unknown statistics view: ${view}`);
+    }
+  }
+
+  function selectView(select: HTMLSelectElement) {
+    const next = select.value;
+    if (!viewer || switching || next === selectedView) return;
+    switching = true;
+    viewError = false;
+    viewChange = viewer
+      .restore(configFor(next))
+      .then(() => {
+        selectedView = next;
+      })
+      .catch((error: unknown) => {
+        console.error('Unable to change statistics view:', error);
+        select.value = selectedView;
+        viewError = true;
+      })
+      .finally(() => {
+        switching = false;
+      });
+  }
 
   onMount(() => {
     let disposed = false;
-    let viewer: HTMLPerspectiveViewerElement | undefined;
     let client: Awaited<ReturnType<typeof import('@perspective-dev/client').worker>> | undefined;
     let table: Awaited<ReturnType<NonNullable<typeof client>['table']>> | undefined;
     const observer = new MutationObserver(() => {
@@ -63,26 +155,16 @@
       };
       const downloads = (days: number) =>
         `("metric" == 'daily' and "date" >= ${since(days)} and "date" <= ${since(1)}) ? float("downloads") : 0`;
+      expressions = {
+        Organizations: `search("repository", '^([^/]+)/')`,
+        Repositories: '"repository"',
+        'Daily downloads': downloads(1),
+        'Weekly downloads': downloads(7),
+        'Monthly downloads': downloads(30)
+      };
       if (disposed) return;
       await viewer.load(client);
-      await viewer.restore({
-        table: 'downloads',
-        plugin: 'Summary',
-        columns: ['Organizations', 'Repositories', 'Daily downloads', 'Weekly downloads', 'Monthly downloads'],
-        expressions: {
-          Organizations: `search("repository", '^([^/]+)/')`,
-          Repositories: '"repository"',
-          'Daily downloads': downloads(1),
-          'Weekly downloads': downloads(7),
-          'Monthly downloads': downloads(30)
-        },
-        aggregates: { Organizations: 'distinct count', Repositories: 'distinct count' },
-        columns_config: {
-          'Daily downloads': { number_format: { minimumFractionDigits: 0, maximumFractionDigits: 0 } },
-          'Weekly downloads': { number_format: { minimumFractionDigits: 0, maximumFractionDigits: 0 } },
-          'Monthly downloads': { number_format: { minimumFractionDigits: 0, maximumFractionDigits: 0 } }
-        }
-      });
+      await viewer.restore(configFor('summary'));
       if (!disposed) status = 'ready';
     };
 
@@ -95,6 +177,7 @@
       disposed = true;
       observer.disconnect();
       void ready
+        .then(() => viewChange)
         .then(async () => {
           await viewer?.delete();
           await table?.delete();
@@ -117,15 +200,34 @@
   </header>
 
   <div class="table-heading">
-    <h2>Download summary</h2>
+    <h2>Download statistics</h2>
     <a class="tp-link-line" href="/downloads.csv" download>Download CSV</a>
   </div>
 
   <p class="note">
     Organizations and repositories are counted from all recorded packages. Download totals cover the latest 1, 7, and 30
-    days{#if latestDate}, ending {latestDate} UTC{/if}, and exclude conda's cumulative snapshots. Switch to Datagrid to
-    explore the history.
+    days{#if latestDate}, ending {latestDate} UTC{/if}, and exclude conda's cumulative snapshots. Raw history includes
+    conda totals separately.
   </p>
+
+  <div class="view-selector">
+    <label for="stats-view">View</label>
+    <select
+      id="stats-view"
+      value={selectedView}
+      disabled={status !== 'ready' || switching}
+      onchange={(event) => selectView(event.currentTarget)}
+    >
+      <option value="summary">Summary</option>
+      <option value="packages">Downloads by package</option>
+      <option value="organizations">Downloads by organization</option>
+      <option value="history">Raw history</option>
+    </select>
+    <span>Choosing a view resets filters and grouping.</span>
+  </div>
+  {#if viewError}
+    <p class="status" role="alert">Could not change the view. Please try again.</p>
+  {/if}
 
   {#if status === 'loading'}
     <p class="status" role="status">Loading download data…</p>
@@ -184,6 +286,27 @@
   }
 
   .note {
+    color: var(--tp-fg-dim);
+  }
+
+  .view-selector {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.6rem;
+    font-size: 0.75rem;
+  }
+
+  .view-selector select {
+    max-width: 100%;
+    padding: 0.35rem 0.5rem;
+    color: var(--tp-fg);
+    background: var(--tp-bg-raised);
+    border: var(--tp-border-width) solid var(--tp-rule);
+    font: inherit;
+  }
+
+  .view-selector span {
     color: var(--tp-fg-dim);
   }
 

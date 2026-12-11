@@ -56,8 +56,10 @@ dispatch the deploy workflow.
 
 The `/stats/` page opens with a Perspective Summary of distinct repository owners and repositories
 represented in the CSV, plus downloads over the latest 1, 7, and 30 days ending on its latest daily
-observation (UTC). These rolling totals exclude conda snapshots. Switch the plugin to Datagrid to
-explore the underlying history, or use the direct CSV download. The page follows the site's themes.
+observation (UTC). These rolling totals exclude conda snapshots. Preset views show totals grouped
+by package or organization, or the raw history including conda snapshots. Choosing a preset resets
+the current filters and grouping; Perspective's controls remain available for further exploration.
+The page also offers a CSV download and follows the site's themes.
 
 Each CSV row contains `date`, `repository`, `registry`, `package`, `metric`, and `downloads`. Rows
 with `metric=daily` can be aggregated into daily, weekly, or monthly views in Perspective. PyPI

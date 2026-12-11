@@ -31,13 +31,9 @@ test('the stats page loads an interactive Perspective summary', async ({ page })
   await page.getByRole('link', { name: 'stats', exact: true }).click();
   await expect(viewer).toBeVisible({ timeout: 30_000 });
   await expect(viewer.locator('perspective-viewer-summary')).toBeVisible();
-  await viewer.evaluate((element: HTMLPerspectiveViewerElement) =>
-    element.restore({
-      plugin: 'Datagrid',
-      columns: ['downloads', 'metric', 'repository', 'registry', 'package', 'date']
-    })
-  );
+  await page.getByLabel('View', { exact: true }).selectOption('history');
   await expect(viewer.locator('regular-table')).toBeVisible();
+  await expect(viewer.getByRole('columnheader', { name: 'date' })).toBeVisible();
 });
 
 test('summary counts distinct sources and complete rolling daily download windows', async ({ page }) => {
@@ -69,6 +65,54 @@ test('summary counts distinct sources and complete rolling daily download window
   for (const value of ['42', '62', '72']) {
     await expect(viewer.getByText(value, { exact: true })).toBeVisible();
   }
+
+  const selector = page.getByLabel('View', { exact: true });
+  await selector.selectOption('packages');
+  await expect(selector).toBeEnabled();
+  const packages = await viewer.evaluate(async (element: HTMLPerspectiveViewerElement) => {
+    const view = await element.getView();
+    return await view.to_json();
+  });
+  expect(packages).toContainEqual(
+    expect.objectContaining({
+      __ROW_PATH__: ['a', 'pypi', 'org1/a'],
+      'Daily downloads': 30,
+      'Weekly downloads': 50,
+      'Monthly downloads': 60
+    })
+  );
+  expect(packages.some((row) => JSON.stringify(row.__ROW_PATH__).includes('conda'))).toBe(false);
+
+  await viewer.evaluate((element: HTMLPerspectiveViewerElement) =>
+    element.restore({
+      filter: [['registry', '==', 'pypi']],
+      aggregates: { 'Daily downloads': 'avg' }
+    })
+  );
+  await selector.selectOption('organizations');
+  await expect(selector).toBeEnabled();
+  const organizations = await viewer.evaluate(async (element: HTMLPerspectiveViewerElement) => {
+    const view = await element.getView();
+    return await view.to_json();
+  });
+  expect(organizations).toContainEqual(
+    expect.objectContaining({
+      __ROW_PATH__: ['org1'],
+      'Daily downloads': 35,
+      'Weekly downloads': 55,
+      'Monthly downloads': 65
+    })
+  );
+  await selector.selectOption('history');
+  await expect(selector).toBeEnabled();
+  const history = await viewer.evaluate(async (element: HTMLPerspectiveViewerElement) => {
+    const view = await element.getView();
+    return await view.to_json();
+  });
+  expect(history).toContainEqual(expect.objectContaining({ registry: 'conda', metric: 'total', downloads: 999 }));
+  await selector.selectOption('summary');
+  await expect(viewer.getByText('Daily downloads', { exact: true })).toBeVisible();
+  await expect(viewer.getByText('42', { exact: true })).toBeVisible();
 });
 
 test('a dataset without daily observations reports an error', async ({ page }) => {
