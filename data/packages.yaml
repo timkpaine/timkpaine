@@ -4,11 +4,18 @@ packages:
     crates:
       - tributary
   - repository: 1kbgz/turtles
+    pypi:
+      - pyturtles
     crates:
       - turtles
   - repository: 1kbgz/af1
     pypi:
       - af1
+  - repository: 1kbgz/atomic-counter
+    pypi:
+      - atomic-counter
+    conda:
+      - conda-forge/atomic-counter
   - repository: 1kbgz/benched
     pypi:
       - benched
@@ -17,6 +24,9 @@ packages:
   - repository: 1kbgz/bigbrother
     pypi:
       - bigbrother
+  - repository: 1kbgz/capnproto-pypi
+    pypi:
+      - capnproto
   - repository: 1kbgz/ccflow-celery
     pypi:
       - ccflow-celery
@@ -41,6 +51,9 @@ packages:
   - repository: 1kbgz/ccflow-http
     pypi:
       - ccflow-http
+  - repository: 1kbgz/ccflow-redis
+    pypi:
+      - ccflow-redis
   - repository: 1kbgz/ccflow-s3
     pypi:
       - ccflow-s3
@@ -51,6 +64,13 @@ packages:
       - chatom
     conda:
       - conda-forge/chatom
+  - repository: 1kbgz/daggre
+    pypi:
+      - daggre
+    npm:
+      - daggre
+    conda:
+      - conda-forge/daggre
   - repository: 1kbgz/dateme
     pypi:
       - dateme
@@ -61,6 +81,9 @@ packages:
   - repository: 1kbgz/dock-layout
     npm:
       - dock-layout
+  - repository: 1kbgz/flatc-pypi
+    pypi:
+      - flatc
   - repository: 1kbgz/fsspec-browser
     pypi:
       - fsspec-browser
@@ -85,6 +108,9 @@ packages:
       - fsspec-fuse
     crates:
       - fsspec_fuse
+  - repository: 1kbgz/fsspec-indexeddb
+    pypi:
+      - fsspec-indexeddb
   - repository: 1kbgz/fsspec-kafka
     pypi:
       - fsspec-kafka
@@ -92,6 +118,9 @@ packages:
       - fsspec_kafka
     conda:
       - conda-forge/fsspec-kafka
+  - repository: 1kbgz/fsspec-opfs
+    pypi:
+      - fsspec-opfs
   - repository: 1kbgz/fsspec-polars
     pypi:
       - fsspec-polars
@@ -125,10 +154,16 @@ packages:
       - fsspec-union
     conda:
       - conda-forge/fsspec-union
+  - repository: 1kbgz/greeks
+    pypi:
+      - greeks
   - repository: 1kbgz/jupyter-templates
+    pypi:
+      - jupyter-templates
     npm:
       - jupyter-templates
-      - jupyterlab_autoversion
+    conda:
+      - conda-forge/jupyter-templates
   - repository: 1kbgz/langley
     pypi:
       - langley
@@ -261,6 +296,14 @@ packages:
   - repository: 1kbgz/superstore
     pypi:
       - superstore
+  - repository: 1kbgz/tadaima
+    pypi:
+      - tadaima
+  - repository: 1kbgz/temporal-cache
+    pypi:
+      - temporal-cache
+    conda:
+      - conda-forge/temporal-cache
   - repository: 1kbgz/transports
     pypi:
       - transports
@@ -271,6 +314,14 @@ packages:
       - '@transports/base'
     conda:
       - conda-forge/transports
+  - repository: 1kbgz/tributary.js
+    npm:
+      - tributary.js
+  - repository: 1kbgz/zarc
+    pypi:
+      - zarc
+    crates:
+      - zarc
   - repository: airflow-laminar/airflow-balancer
     pypi:
       - airflow-balancer
@@ -389,6 +440,21 @@ packages:
       - dau-utils
     conda:
       - conda-forge/dau-utils
+  - repository: dau-dev/openfpgaloader-python
+    pypi:
+      - openfpgaloader
+  - repository: dau-dev/systemc-python
+    pypi:
+      - systemc
+  - repository: dau-dev/uhdm-pypi
+    pypi:
+      - uhdm
+  - repository: dau-dev/verible-python
+    pypi:
+      - verible
+  - repository: dau-dev/verilator-python
+    pypi:
+      - verilator
   - repository: finos/ipyregulartable
     pypi:
       - ipyregulartable
@@ -414,9 +480,20 @@ packages:
     pypi:
       - nbcelltests
     npm:
+      - jupyterlab_celltests
       - nbcelltests
     conda:
       - conda-forge/nbcelltests
+  - repository: nbprint/athenaea
+    pypi:
+      - athenaea
+  - repository: nbprint/lerna
+    pypi:
+      - lerna
+    crates:
+      - lerna
+    conda:
+      - conda-forge/lerna
   - repository: nbprint/nbprint
     pypi:
       - nbprint
@@ -445,6 +522,7 @@ packages:
       - '@perspective-dev/viewer-charts'
       - '@perspective-dev/viewer-d3fc'
       - '@perspective-dev/viewer-datagrid'
+      - '@perspective-dev/viewer-openlayers'
       - '@perspective-dev/viewer-summary'
       - '@perspective-dev/workspace'
     conda:
@@ -492,6 +570,8 @@ packages:
   - repository: point72/gamma-lake
     pypi:
       - gamma-lake
+    crates:
+      - gamma_lake
     conda:
       - conda-forge/gamma-lake
   - repository: point72/nepenthe
@@ -585,6 +665,29 @@ packages:
       - ipydagred3
     conda:
       - conda-forge/ipydagred3
+  - repository: timkpaine/jupyterlab-autoversion
+    pypi:
+      - jupyterlab-autoversion
+    npm:
+      - jupyter-autoversion
+      - jupyterlab_autoversion
+  - repository: timkpaine/jupyterlab-commands
+    pypi:
+      - jupyterlab-commands
+    npm:
+      - jupyterlab_commands
+  - repository: timkpaine/jupyterlab-email
+    pypi:
+      - jupyterlab-email
+    npm:
+      - jupyterlab_email
+    conda:
+      - conda-forge/jupyterlab-email
+  - repository: timkpaine/jupyterlab-iframe
+    pypi:
+      - jupyterlab-iframe
+    npm:
+      - jupyterlab_iframe
   - repository: timkpaine/jupyterlab_miami_nights
     pypi:
       - jupyterlab-miami-nights
@@ -605,6 +708,8 @@ packages:
       - jupyterlab-singleton-provider
   - repository: timkpaine/perspective-parquet
     pypi:
+      - perspective-parquet
+    npm:
       - perspective-parquet
     conda:
       - conda-forge/perspective-parquet

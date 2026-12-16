@@ -48,6 +48,9 @@ repositories are included. A listed repository is not necessarily a published pa
 Anaconda.org package names. It supports multiple packages per repository, scoped npm names, and
 conda channel/name pairs. Add newly discovered packages manually; discovery is not automatic. The
 initial mappings were matched using registry source metadata and are not an exhaustive catalog.
+For toolchain projects such as `capnproto`, `flatc`, `verilator`, and `systemc`, the PyPI mappings
+refer to the Python wrapper or distribution, not the original upstream project. Do not map upstream
+registry packages to these repositories merely because their names match.
 
 Run `pnpm downloads` to update `static/downloads.csv`, and `pnpm test:downloads` to test the
 collector. The weekly GitHub Action also updates the CSV and triggers the Pages deployment when it
