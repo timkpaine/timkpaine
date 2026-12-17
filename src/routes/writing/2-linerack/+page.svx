@@ -21,7 +21,7 @@ Apple Music, and I'll tune the EQ and add a touch of reverb with the incredible
 This software makes a huge difference, even with low quality audio. A little compression and some reverb
 goes a long way to making a bland studio recording feel more live and alive.
 
-On days when I commute in to work, I have a conundrum. There is currently no SoundSource mobile app,
+On days when I commute, I have a conundrum. There is currently no SoundSource mobile app,
 and my workstation is a Windows machine. I looked around for portable headphone preamps, and there are
 many well-reviewed ones on the market. However, I couldn't find one that allowed someone to tune EQ,
 add reverb, compression, and more, for a reasonable price. So as a developer familiar with *most* of
