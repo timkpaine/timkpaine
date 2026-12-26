@@ -16,6 +16,9 @@ packages:
       - atomic-counter
     conda:
       - conda-forge/atomic-counter
+  - repository: 1kbgz/baseroute
+    pypi:
+      - baseroute
   - repository: 1kbgz/benched
     pypi:
       - benched
@@ -64,6 +67,9 @@ packages:
       - chatom
     conda:
       - conda-forge/chatom
+  - repository: 1kbgz/css-pydantic
+    pypi:
+      - css-pydantic
   - repository: 1kbgz/daggre
     pypi:
       - daggre
@@ -223,6 +229,11 @@ packages:
       - spaday-diffs
     conda:
       - conda-forge/spaday-diffs
+  - repository: 1kbgz/spaday-evangelion
+    pypi:
+      - spaday-evangelion
+    conda:
+      - conda-forge/spaday-evangelion
   - repository: 1kbgz/spaday-fluent
     pypi:
       - spaday-fluent
@@ -238,6 +249,11 @@ packages:
       - spaday-lion
     conda:
       - conda-forge/spaday-lion
+  - repository: 1kbgz/spaday-magicui
+    pypi:
+      - spaday-magicui
+    conda:
+      - conda-forge/spaday-magicui
   - repository: 1kbgz/spaday-perspective
     pypi:
       - spaday-perspective
@@ -253,6 +269,9 @@ packages:
       - spaday-regular-table
     conda:
       - conda-forge/spaday-regular-table
+  - repository: 1kbgz/spaday-shadcn
+    npm:
+      - '@1kbgz/spaday-shadcn'
   - repository: 1kbgz/spaday-shoelace
     pypi:
       - spaday-shoelace
@@ -405,6 +424,30 @@ packages:
   - repository: airflow-laminar/systemd-timers-pydantic
     pypi:
       - systemd-timers-pydantic
+  - repository: csp-community/csp-adapter-discord
+    pypi:
+      - csp-adapter-discord
+    conda:
+      - conda-forge/csp-adapter-discord
+  - repository: csp-community/csp-adapter-irc
+    pypi:
+      - csp-adapter-irc
+  - repository: csp-community/csp-adapter-matrix
+    pypi:
+      - csp-adapter-matrix
+  - repository: csp-community/csp-adapter-telegram
+    pypi:
+      - csp-adapter-telegram
+    conda:
+      - conda-forge/csp-adapter-telegram
+  - repository: csp-community/csp-adapter-zulip
+    pypi:
+      - csp-adapter-zulip
+  - repository: csp-community/csp-bot-commands
+    pypi:
+      - csp-bot-commands
+    conda:
+      - conda-forge/csp-bot-commands
   - repository: dau-dev/artlink
     pypi:
       - artlink
@@ -484,6 +527,11 @@ packages:
       - nbcelltests
     conda:
       - conda-forge/nbcelltests
+  - repository: mgaitan/sphinxcontrib-mermaid
+    pypi:
+      - sphinxcontrib-mermaid
+    conda:
+      - conda-forge/sphinxcontrib-mermaid
   - repository: nbprint/athenaea
     pypi:
       - athenaea
@@ -509,9 +557,17 @@ packages:
       - perspective-python
     npm:
       - '@finos/perspective'
+      - '@finos/perspective-cli'
+      - '@finos/perspective-esbuild-plugin'
+      - '@finos/perspective-jupyterlab'
+      - '@finos/perspective-react'
       - '@finos/perspective-viewer'
       - '@finos/perspective-viewer-d3fc'
       - '@finos/perspective-viewer-datagrid'
+      - '@finos/perspective-viewer-highcharts'
+      - '@finos/perspective-viewer-hypergrid'
+      - '@finos/perspective-viewer-openlayers'
+      - '@finos/perspective-webpack-plugin'
       - '@finos/perspective-workspace'
       - '@perspective-dev/cli'
       - '@perspective-dev/client'
@@ -535,6 +591,19 @@ packages:
       - perspective-python
       - perspective-server
       - perspective-viewer
+  - repository: pmorissette/bt
+    pypi:
+      - bt
+    conda:
+      - conda-forge/bt
+  - repository: pmorissette/ffn
+    pypi:
+      - ffn
+    conda:
+      - conda-forge/ffn
+  - repository: pmorissette/klink
+    pypi:
+      - klink
   - repository: point72/ccflow
     pypi:
       - ccflow
@@ -723,3 +792,13 @@ packages:
       - tornado-proxy-handlers
     conda:
       - conda-forge/tornado-proxy-handlers
+  - repository: tkp-forks/medatetime
+    pypi:
+      - medatetime
+    conda:
+      - conda-forge/medatetime
+  - repository: tkp-forks/xorjson
+    pypi:
+      - xorjson
+    conda:
+      - conda-forge/xorjson

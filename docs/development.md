@@ -41,8 +41,10 @@ pnpm preview
 
 `data/package-repositories.yaml` records the public source repositories in scope. Owners marked
 `all` are in scope for future discovery; owners marked `selected` include only the listed
-repositories. Forks, private repositories, and obvious non-packages are excluded. Archived source
-repositories are included. A listed repository is not necessarily a published package.
+repositories. The inventory excludes private repositories and obvious non-packages. It includes
+archived repositories and the two rebooted projects under `tkp-forks`. Each owner's `role` defaults
+to `developer` for projects where Tim is the primary contributor. Use `maintainer` for shared work
+on projects he didn't originate on his own and `steward` for projects he joined after their founding.
 
 `data/packages.yaml` explicitly maps repositories to their published PyPI, npm, crates.io, and
 Anaconda.org package names. It supports multiple packages per repository, scoped npm names, and
@@ -50,7 +52,9 @@ conda channel/name pairs. Add newly discovered packages manually; discovery is n
 initial mappings were matched using registry source metadata and are not an exhaustive catalog.
 For toolchain projects such as `capnproto`, `flatc`, `verilator`, and `systemc`, the PyPI mappings
 refer to the Python wrapper or distribution, not the original upstream project. Do not map upstream
-registry packages to these repositories merely because their names match.
+registry packages to these repositories merely because their names match. The CSV and stats page
+use the `dau-dev` wrapper repository names (such as `verilator-python`) while the collector queries
+PyPI by distribution name (`verilator`).
 
 Run `pnpm downloads` to update `static/downloads.csv`, and `pnpm test:downloads` to test the
 collector. The weekly GitHub Action also updates the CSV and triggers the Pages deployment when it
@@ -64,7 +68,8 @@ by package or organization, or the raw history including conda snapshots. Choosi
 the current filters and grouping; Perspective's controls remain available for further exploration.
 The page also offers a CSV download and follows the site's themes.
 
-Each CSV row contains `date`, `repository`, `registry`, `package`, `metric`, and `downloads`. Rows
+Each CSV row contains `date`, `repository`, `registry`, `package`, `metric`, `downloads`, and `role`.
+The current role applies to the full history of each repository. Rows
 with `metric=daily` can be aggregated into daily, weekly, or monthly views in Perspective. PyPI
 excludes mirrors and supplies up to 180 days of history; npm is fetched for 90 days and crates.io
 provides its recent daily history. The current UTC day is excluded because it may be incomplete.

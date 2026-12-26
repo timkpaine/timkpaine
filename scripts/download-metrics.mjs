@@ -2,12 +2,13 @@ import { readFile, rename, rm, writeFile } from 'node:fs/promises';
 import { pathToFileURL } from 'node:url';
 import { parse } from 'yaml';
 
-/** @typedef {{repository: string, registry: string, name: string}} Package */
+/** @typedef {{repository: string, registry: string, name: string, role: string}} Package */
 /** @typedef {{date: string, repository: string, registry: string, package: string, metric: string, downloads: number}} Row */
 /** @typedef {{date: string, downloads: number, category?: string}} DailyRecord */
 /** @typedef {{full_name?: string, ndownloads?: number, package?: string, data?: DailyRecord[], downloads?: {day: string, downloads: number}[], version_downloads?: DailyRecord[], meta?: {extra_downloads?: DailyRecord[]}}} ResponseData */
 
-const HEADER = 'date,repository,registry,package,metric,downloads';
+const OLD_HEADER = 'date,repository,registry,package,metric,downloads';
+const HEADER = `${OLD_HEADER},role`;
 const REGISTRIES = ['pypi', 'npm', 'crates', 'conda'];
 const DATE = /^\d{4}-\d{2}-\d{2}$/;
 const NAME = /^[a-zA-Z0-9@._/-]+$/;
@@ -51,7 +52,7 @@ function row(date, repository, registry, name, metric, downloads) {
 }
 
 /** @param {{packages: Array<{repository: string, [key: string]: string | string[]}>}} config
- * @param {{owners: Record<string, {repositories: string[]}>}} inventory
+ * @param {{owners: Record<string, {repositories: string[], role?: string}>}} inventory
  * @returns {Package[]}
  */
 export function validatePackages(config, inventory) {
@@ -65,6 +66,8 @@ export function validatePackages(config, inventory) {
       !extra && inventory.owners?.[owner]?.repositories?.includes(repo),
       `Repository is not in inventory: ${entry.repository}`
     );
+    const role = inventory.owners[owner].role ?? 'developer';
+    assert(['developer', 'maintainer', 'steward'].includes(role), `Invalid role: ${role}`);
     for (const registry of Object.keys(entry)) {
       if (registry === 'repository') continue;
       assert(REGISTRIES.includes(registry), `Unknown registry: ${registry}`);
@@ -83,7 +86,7 @@ export function validatePackages(config, inventory) {
         const key = `${registry}:${normalized}`;
         assert(!seen.has(key), `Duplicate package: ${key}`);
         seen.add(key);
-        packages.push({ repository: entry.repository, registry, name });
+        packages.push({ repository: entry.repository, registry, name, role });
       }
     }
   }
@@ -158,22 +161,35 @@ export function urlFor(item, today) {
   throw new Error(`Unknown registry: ${item.registry}`);
 }
 
-/** @param {Row} value */
-const keyFor = (value) => [value.date, value.repository, value.registry, value.package, value.metric].join(',');
-
 /** @param {string} previous
  * @param {Package[]} packages
  * @param {Row[]} fresh
  */
 export function mergeCsv(previous, packages, fresh) {
-  const allowed = new Set(packages.map((item) => `${item.repository},${item.registry},${item.name}`));
+  const allowed = new Map();
+  for (const { repository, registry, name, role } of packages) {
+    const wrapper = repository === `dau-dev/${name}-python` || repository === `dau-dev/${name}-pypi`;
+    const label = registry === 'pypi' && wrapper ? repository.split('/')[1] : name;
+    const item = { label, role };
+    allowed.set(`${repository},${registry},${name}`, item);
+    if (label !== name) allowed.set(`${repository},${registry},${label}`, item);
+  }
   const rows = new Map();
+  /** @param {Row} value */
+  function add(value, replace = false) {
+    const item = allowed.get(`${value.repository},${value.registry},${value.package}`);
+    if (!item) return;
+    const key = [value.date, value.repository, value.registry, item.label, value.metric].join(',');
+    assert(replace || !rows.has(key), `Duplicate CSV row: ${key}`);
+    rows.set(key, `${key},${value.downloads},${item.role}`);
+  }
   if (previous) {
     const lines = previous.trimEnd().split('\n');
-    assert(lines.shift() === HEADER, 'Unexpected CSV header');
+    const header = lines.shift();
+    assert(header === HEADER || header === OLD_HEADER, 'Unexpected CSV header');
     for (const line of lines) {
       const fields = line.split(',');
-      assert(fields.length === 6 && /^\d+$/.test(fields[5]), `Invalid CSV row: ${line}`);
+      assert(fields.length === (header === HEADER ? 7 : 6) && /^\d+$/.test(fields[5]), `Invalid CSV row: ${line}`);
       const [date, repository, registry, name, metric, downloads] = fields;
       assert(
         NAME.test(repository) &&
@@ -182,14 +198,12 @@ export function mergeCsv(previous, packages, fresh) {
           (metric === 'daily' || metric === 'total'),
         `Invalid CSV row: ${line}`
       );
-      const value = row(date, repository, registry, name, metric, Number(downloads));
-      assert(!rows.has(keyFor(value)), `Duplicate CSV row: ${line}`);
-      if (allowed.has(`${repository},${registry},${name}`)) rows.set(keyFor(value), value);
+      add(row(date, repository, registry, name, metric, Number(downloads)));
     }
   }
-  for (const value of fresh) rows.set(keyFor(value), value);
-  const sorted = [...rows.values()].sort((a, b) => keyFor(a).localeCompare(keyFor(b)));
-  return `${HEADER}\n${sorted.map((value) => `${keyFor(value)},${value.downloads}`).join('\n')}\n`;
+  for (const value of fresh) add(value, true);
+  const sorted = [...rows.values()].sort((a, b) => a.localeCompare(b));
+  return `${HEADER}\n${sorted.join('\n')}\n`;
 }
 
 /** @param {string} url

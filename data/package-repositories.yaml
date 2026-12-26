@@ -27,6 +27,10 @@ owners:
   1kbgz:
     scope: all
     repositories:
+      - baseroute
+      - css-pydantic
+      - spaday-shadcn
+      - spaday-magicui
       - spaday-evangelion
       - fsspec-data
       - fsspec-browser
@@ -120,10 +124,12 @@ owners:
       - athenaea
       - hydra-vscode
   perspective-dev:
+    role: maintainer
     scope: all
     repositories:
       - perspective
   point72:
+    role: maintainer
     scope: all
     repositories:
       - csp-gateway
@@ -137,12 +143,24 @@ owners:
       - raydar
       - csp-adapter-slack
       - csp-adapter-symphony
+  csp-community:
+    role: maintainer
+    scope: selected
+    repositories:
+      - csp-adapter-discord
+      - csp-adapter-irc
+      - csp-adapter-matrix
+      - csp-adapter-telegram
+      - csp-adapter-zulip
+      - csp-bot-commands
   jpmorganchase:
+    role: maintainer
     scope: selected
     repositories:
       - jupyter-fs
       - nbcelltests
   finos:
+    role: maintainer
     scope: selected
     repositories:
       - jupyterlab_templates
@@ -228,3 +246,20 @@ owners:
       - rust
       - yardang
       - general
+  mgaitan:
+    role: steward
+    scope: selected
+    repositories:
+      - sphinxcontrib-mermaid
+  pmorissette:
+    role: steward
+    scope: selected
+    repositories:
+      - bt
+      - ffn
+      - klink
+  tkp-forks:
+    scope: selected
+    repositories:
+      - medatetime
+      - xorjson

@@ -21,6 +21,7 @@
       aggregates: {
         Organizations: 'distinct count',
         Repositories: 'distinct count',
+        role: 'unique',
         'Daily downloads': 'sum',
         'Weekly downloads': 'sum',
         'Monthly downloads': 'sum'
@@ -54,7 +55,7 @@
           group_by: ['package', 'registry', 'repository'],
           group_by_depth: 3,
           filter: [['metric', '==', 'daily']],
-          columns: totals,
+          columns: ['role', ...totals],
           sort: [['Monthly downloads', 'desc']]
         };
       case 'organizations':
@@ -65,7 +66,7 @@
           group_by: ['Organizations', 'repository'],
           group_by_depth: 2,
           filter: [['metric', '==', 'daily']],
-          columns: totals,
+          columns: ['role', ...totals],
           sort: [['Monthly downloads', 'desc']]
         };
       case 'history':
@@ -73,7 +74,7 @@
           ...config,
           plugin: 'Datagrid',
           group_rollup_mode: 'rollup',
-          columns: ['date', 'downloads', 'metric', 'registry', 'package', 'repository'],
+          columns: ['date', 'downloads', 'metric', 'registry', 'package', 'repository', 'role'],
           sort: [['date', 'desc']]
         };
       default:
@@ -234,7 +235,12 @@
   {:else if status === 'error'}
     <p class="status" role="alert">Could not load the table. You can still download the CSV above.</p>
   {/if}
-  <div bind:this={container} class="viewer-container" class:loading={status !== 'ready'}></div>
+  <div
+    bind:this={container}
+    class="viewer-container"
+    class:loading={status !== 'ready'}
+    class:grouped={selectedView === 'packages' || selectedView === 'organizations'}
+  ></div>
 </section>
 
 <style>
@@ -308,6 +314,18 @@
 
   .view-selector span {
     color: var(--tp-fg-dim);
+  }
+
+  .viewer-container.grouped {
+    overflow-x: auto;
+  }
+
+  .viewer-container.grouped :global(perspective-viewer) {
+    min-width: 56rem;
+  }
+
+  .viewer-container.grouped :global(perspective-viewer-datagrid::part(regular-table)) {
+    overscroll-behavior-x: auto;
   }
 
   .viewer-container :global(perspective-viewer) {
