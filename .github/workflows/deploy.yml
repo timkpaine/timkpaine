@@ -7,10 +7,8 @@ on:
   workflow_dispatch:
 
 permissions:
-  actions: read
   contents: read
-  pages: write
-  id-token: write
+  pages: read
 
 concurrency:
   group: pages-${{ github.ref }}
@@ -96,6 +94,10 @@ jobs:
           path: build
 
   deploy:
+    permissions:
+      actions: read
+      pages: write
+      id-token: write
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
