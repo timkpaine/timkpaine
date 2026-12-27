@@ -39,13 +39,13 @@
 
 <Seo
   title="Tim Paine"
-  description="Tim Paine is a software engineer in New York working on data systems, visualization, and computing hardware."
+  description="Tim Paine is an engineer in New York working on data systems, visualization, and computing hardware."
 />
 
 <section class="page">
   <header class="intro">
     <h1>Tim Paine</h1>
-    <p>Software engineer in New York. I work on systems, data, visualization, and hardware.</p>
+    <p>Engineer in New York. I work on systems, data, visualization, and hardware.</p>
   </header>
 
   <DataTable caption="Résumé" meta="{roleRows.length} rows" columns={roleColumns} rows={roleRows} />

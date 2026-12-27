@@ -80,7 +80,7 @@ const shoot = async (html, out) => {
 };
 
 await shoot(
-  card({ eyebrow: 'Software engineer · Open-source maintainer', title: 'Notes on software and the work around it.' }),
+  card({ eyebrow: 'Engineer · Open-source maintainer', title: 'Notes on software and the work around it.' }),
   resolve(root, 'static/og.png')
 );
 
