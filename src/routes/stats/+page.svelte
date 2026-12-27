@@ -1,9 +1,11 @@
 <script lang="ts">
   import { onMount } from 'svelte';
+  import { version } from '$app/env';
   import type { HTMLPerspectiveViewerElement, ViewerConfigUpdate } from '@perspective-dev/viewer';
   import '@perspective-dev/viewer/dist/css/pro.css';
   import Seo from '#lib/components/Seo.svelte';
 
+  const downloadsUrl = `/downloads.csv?v=${version}`;
   let container: HTMLDivElement;
   let status = $state<'loading' | 'ready' | 'error'>('loading');
   let latestDate = $state('');
@@ -127,7 +129,7 @@
       viewer.setAttribute('aria-label', 'Package download statistics');
       container.appendChild(viewer);
 
-      const response = await fetch('/downloads.csv');
+      const response = await fetch(downloadsUrl);
       if (!response.ok) throw new Error(`Download data: HTTP ${response.status}`);
       const csv = await response.text();
       if (disposed) return;
@@ -202,7 +204,7 @@
 
   <div class="table-heading">
     <h2>Download statistics</h2>
-    <a class="tp-link-line" href="/downloads.csv" download>Download CSV</a>
+    <a class="tp-link-line" href={downloadsUrl} download>Download CSV</a>
   </div>
 
   <p class="note">

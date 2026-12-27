@@ -1,12 +1,14 @@
 import { expect, test } from '@playwright/test';
 import type { HTMLPerspectiveViewerElement } from '@perspective-dev/viewer';
 
+const downloadsUrl = /\/downloads\.csv\?v=[^&]+$/;
+
 test('the stats page loads an interactive Perspective summary', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('link', { name: 'stats', exact: true }).click();
   await expect(page).toHaveURL(/\/stats\/$/);
   await expect(page.getByRole('heading', { name: 'Package downloads' })).toBeVisible();
-  await expect(page.getByRole('link', { name: 'Download CSV' })).toHaveAttribute('href', '/downloads.csv');
+  await expect(page.getByRole('link', { name: 'Download CSV' })).toHaveAttribute('href', downloadsUrl);
 
   const viewer = page.locator('perspective-viewer');
   await expect(viewer).toBeVisible({ timeout: 30_000 });
@@ -46,7 +48,7 @@ test('summary counts distinct sources and complete rolling daily download window
 2026-12-10,org2/b,pypi,b,daily,7,maintainer
 2026-12-11,org3/c,conda,conda-forge/c,total,999,steward
 `;
-  await page.route('**/downloads.csv', (route) => route.fulfill({ contentType: 'text/csv', body: csv }));
+  await page.route(downloadsUrl, (route) => route.fulfill({ contentType: 'text/csv', body: csv }));
   await page.goto('/stats/');
   const viewer = page.locator('perspective-viewer');
   await expect(viewer).toBeVisible({ timeout: 30_000 });
@@ -126,7 +128,7 @@ test('a dataset without daily observations reports an error', async ({ page }) =
   const csv = `date,repository,registry,package,metric,downloads,role
 2026-12-11,org/repo,conda,conda-forge/repo,total,999,steward
 `;
-  await page.route('**/downloads.csv', (route) => route.fulfill({ contentType: 'text/csv', body: csv }));
+  await page.route(downloadsUrl, (route) => route.fulfill({ contentType: 'text/csv', body: csv }));
   await page.goto('/stats/');
   await expect(page.getByRole('alert')).toContainText('Could not load the table');
 });
@@ -145,7 +147,7 @@ test('the viewer follows the site theme', async ({ page }) => {
 });
 
 test('a failed data request leaves a usable download link and an error', async ({ page }) => {
-  await page.route('**/downloads.csv', (route) => route.fulfill({ status: 503 }));
+  await page.route(downloadsUrl, (route) => route.fulfill({ status: 503 }));
   await page.goto('/stats/');
   await expect(page.getByRole('alert')).toContainText('Could not load the table');
   await expect(page.getByRole('link', { name: 'Download CSV' })).toBeVisible();
